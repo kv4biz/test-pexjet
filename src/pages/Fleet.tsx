@@ -182,23 +182,35 @@ export default function Fleet() {
     <div className="min-h-screen bg-white">
       <Navbar />
       
+      {/* Hero Section */}
+      <section className="relative h-[60vh] overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1657409845150-f31d72aff3a0?w=1920&q=80"
+          alt="Fleet"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/50" />
+        
+        <div className="relative h-full flex items-center">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-center text-white"
+            >
+              <h1 className="text-5xl md:text-6xl mb-4">Our Fleet</h1>
+              <p className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
+                Experience luxury and performance with our meticulously maintained fleet of premium aircraft
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+      
       {/* Main Content */}
-      <div className="pt-24 pb-20">
+      <div className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h1 className="text-4xl md:text-6xl text-[#0C0C0C] mb-4">Our Fleet</h1>
-            <p className="text-gray-600 text-lg max-w-3xl mx-auto">
-              Discover our meticulously maintained collection of world-class aircraft, each
-              selected for its exceptional performance, safety, and luxury.
-            </p>
-          </motion.div>
-
           {/* Carousel Controls and Pagination */}
           <div className="mb-8">
             <div className="flex items-center justify-between mb-4">

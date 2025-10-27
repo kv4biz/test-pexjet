@@ -130,6 +130,10 @@ export default function Footer() {
             <a href="#cookies" className="text-gray-500 hover:text-white transition-colors">
               Cookie Policy
             </a>
+            <span className="text-gray-700">|</span>
+            <a href="/admin" className="text-gray-500 hover:text-[#D4AF37] transition-colors">
+              Admin
+            </a>
           </div>
         </div>
       </div>

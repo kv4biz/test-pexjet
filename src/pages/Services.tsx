@@ -145,30 +145,30 @@ export default function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${
-                  index % 2 === 1 ? 'lg:flex-row-reverse' : ''
-                }`}
+                className="flex flex-col lg:grid lg:grid-cols-2 gap-12 lg:items-center"
                 style={{
                   gridTemplateColumns: index % 2 === 1 ? '1fr 1fr' : '1fr 1fr',
                 }}
               >
-                <div className={index % 2 === 1 ? 'lg:order-2' : ''}>
-                  <h2 className="text-3xl md:text-4xl text-[#0C0C0C] mb-6">
-                    {service.title}
-                  </h2>
-                  <p className="text-gray-700 text-lg leading-relaxed">
-                    {service.description}
-                  </p>
-                </div>
-                
-                <div className={index % 2 === 1 ? 'lg:order-1' : ''}>
-                  <div className="relative h-[400px] overflow-hidden">
+                {/* Image - Always first on mobile */}
+                <div className={`order-1 ${index % 2 === 1 ? 'lg:order-2' : 'lg:order-1'}`}>
+                  <div className="relative h-[300px] md:h-[400px] overflow-hidden">
                     <img
                       src={service.image}
                       alt={service.title}
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                     />
                   </div>
+                </div>
+                
+                {/* Content - Always second on mobile */}
+                <div className={`order-2 ${index % 2 === 1 ? 'lg:order-1' : 'lg:order-2'}`}>
+                  <h2 className="text-3xl md:text-4xl text-[#0C0C0C] mb-6">
+                    {service.title}
+                  </h2>
+                  <p className="text-gray-700 text-lg leading-relaxed">
+                    {service.description}
+                  </p>
                 </div>
               </motion.div>
             ))}

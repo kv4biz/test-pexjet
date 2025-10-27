@@ -31,7 +31,7 @@ export default function BlogPost() {
       <Navbar />
 
       {/* Banner Image */}
-      <div className="relative h-[60vh] overflow-hidden mt-20">
+      <div className="relative h-[60vh] overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1706733414002-f913d5c92882?w=1920&q=80"
           alt="Blog Post"

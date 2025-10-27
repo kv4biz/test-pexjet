@@ -488,10 +488,13 @@ export default function AdvancedSearch() {
 
           {/* Action Button */}
           <div className="mt-8">
-            <button className="w-full bg-[#D4AF37] text-[#0C0C0C] py-4 hover:bg-[#D4AF37]/90 transition-all flex items-center justify-center gap-2">
+            <a
+              href={activeTab === 'emptyLeg' ? '/empty-leg-results' : '/quote'}
+              className="w-full bg-[#D4AF37] text-[#0C0C0C] py-4 hover:bg-[#D4AF37]/90 transition-all flex items-center justify-center gap-2"
+            >
               <Search className="w-5 h-5" />
               {activeTab === 'emptyLeg' ? 'Search' : 'Request Quote'}
-            </button>
+            </a>
           </div>
         </motion.div>
       </div>

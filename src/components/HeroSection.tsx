@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 
 export default function HeroSection() {
   return (
-    <section className="relative h-screen lg:h-[75vh] w-full overflow-hidden">
+    <section className="relative h-screen lg:h-[85vh] w-full overflow-hidden">
       {/* Video Background */}
       <div className="absolute inset-0 bg-[#0C0C0C]">
         <video

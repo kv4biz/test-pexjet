@@ -7,6 +7,10 @@ import About from './pages/About';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import Contact from './pages/Contact';
+import EmptyLegResults from './pages/EmptyLegResults';
+import RequestQuote from './pages/RequestQuote';
+import AdminLogin from './pages/AdminLogin';
+import AdminDashboard from './pages/AdminDashboard';
 
 export default function Router() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
@@ -80,6 +84,22 @@ export default function Router() {
 
   if (currentPath === '/contact') {
     return <Contact />;
+  }
+
+  if (currentPath === '/empty-leg-results') {
+    return <EmptyLegResults />;
+  }
+
+  if (currentPath === '/quote') {
+    return <RequestQuote />;
+  }
+
+  if (currentPath === '/admin') {
+    return <AdminLogin />;
+  }
+
+  if (currentPath === '/admin/dashboard') {
+    return <AdminDashboard />;
   }
 
   // Default to home page

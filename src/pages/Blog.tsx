@@ -1,6 +1,16 @@
 "use client";
 
+import { useState } from 'react';
 import { motion } from 'motion/react';
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from '../components/ui/pagination';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
@@ -72,6 +82,8 @@ const blogPosts: BlogPost[] = [
 ];
 
 export default function Blog() {
+  const [currentPage, setCurrentPage] = useState(1);
+
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
@@ -136,20 +148,61 @@ export default function Blog() {
           </div>
 
           {/* Pagination */}
-          <div className="flex justify-center items-center gap-2 mt-16">
-            <button className="w-10 h-10 border-2 border-gray-300 text-gray-400 hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">
-              ←
-            </button>
-            <button className="w-10 h-10 bg-[#D4AF37] text-[#0C0C0C]">1</button>
-            <button className="w-10 h-10 border-2 border-gray-300 text-gray-600 hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">
-              2
-            </button>
-            <button className="w-10 h-10 border-2 border-gray-300 text-gray-600 hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">
-              3
-            </button>
-            <button className="w-10 h-10 border-2 border-gray-300 text-gray-600 hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">
-              →
-            </button>
+          <div className="mt-16">
+            <Pagination>
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious 
+                    href="#" 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      if (currentPage > 1) setCurrentPage(currentPage - 1);
+                    }}
+                    className={currentPage === 1 ? 'pointer-events-none opacity-50' : 'hover:bg-[#D4AF37] hover:text-white'}
+                  />
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationLink 
+                    href="#" 
+                    onClick={(e) => { e.preventDefault(); setCurrentPage(1); }}
+                    isActive={currentPage === 1}
+                    className={currentPage === 1 ? 'bg-[#D4AF37] text-white' : 'hover:bg-[#D4AF37] hover:text-white'}
+                  >
+                    1
+                  </PaginationLink>
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationLink 
+                    href="#" 
+                    onClick={(e) => { e.preventDefault(); setCurrentPage(2); }}
+                    isActive={currentPage === 2}
+                    className={currentPage === 2 ? 'bg-[#D4AF37] text-white' : 'hover:bg-[#D4AF37] hover:text-white'}
+                  >
+                    2
+                  </PaginationLink>
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationLink 
+                    href="#" 
+                    onClick={(e) => { e.preventDefault(); setCurrentPage(3); }}
+                    isActive={currentPage === 3}
+                    className={currentPage === 3 ? 'bg-[#D4AF37] text-white' : 'hover:bg-[#D4AF37] hover:text-white'}
+                  >
+                    3
+                  </PaginationLink>
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationNext 
+                    href="#" 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      if (currentPage < 3) setCurrentPage(currentPage + 1);
+                    }}
+                    className={currentPage === 3 ? 'pointer-events-none opacity-50' : 'hover:bg-[#D4AF37] hover:text-white'}
+                  />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
           </div>
         </div>
       </section>

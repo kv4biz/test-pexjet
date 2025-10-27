@@ -6,55 +6,6 @@ import { CheckCircle2, Clock, Shield, Sparkles, Zap, Users } from 'lucide-react'
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
-interface MembershipTier {
-  name: string;
-  price: string;
-  color: string;
-  benefits: string[];
-}
-
-const tiers: MembershipTier[] = [
-  {
-    name: 'Silver',
-    price: '$25,000/year',
-    color: 'from-gray-300 to-gray-500',
-    benefits: [
-      'Priority booking access',
-      '10% discount on all flights',
-      'Complimentary ground transportation',
-      '24/7 concierge service',
-      'Access to exclusive lounges',
-    ],
-  },
-  {
-    name: 'Gold',
-    price: '$50,000/year',
-    color: 'from-[#D4AF37] to-[#C9A028]',
-    benefits: [
-      'All Silver benefits',
-      '15% discount on all flights',
-      'Complimentary catering upgrade',
-      'Dedicated account manager',
-      'Priority aircraft selection',
-      'Flexible cancellation policy',
-    ],
-  },
-  {
-    name: 'Platinum',
-    price: '$100,000/year',
-    color: 'from-slate-400 to-slate-700',
-    benefits: [
-      'All Gold benefits',
-      '20% discount on all flights',
-      'Guaranteed aircraft availability',
-      'Complimentary empty leg access',
-      'Unlimited flight changes',
-      'Exclusive member events',
-      'Personal flight attendant',
-    ],
-  },
-];
-
 const benefitsCategories = [
   {
     title: 'Ultimate Comfort',
@@ -118,7 +69,6 @@ export default function Membership() {
     name: '',
     email: '',
     phone: '',
-    tier: '',
     message: '',
   });
 
@@ -144,11 +94,11 @@ export default function Membership() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     console.log('Form submitted:', formData);
-    setFormData({ name: '', email: '', phone: '', tier: '', message: '' });
+    setFormData({ name: '', email: '', phone: '', message: '' });
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -183,7 +133,7 @@ export default function Membership() {
         </div>
       </section>
 
-      {/* Membership Tiers Section */}
+      {/* Platinum Membership Section */}
       <section id="membership" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -194,60 +144,161 @@ export default function Membership() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl text-[#0C0C0C] mb-4">
-              Membership Tiers
+              Exclusive Platinum Membership
             </h2>
             <p className="text-gray-600 text-lg max-w-3xl mx-auto">
-              Choose the membership level that best suits your travel needs and unlock
-              exclusive benefits designed for the discerning traveler.
+              Experience the pinnacle of private aviation with unparalleled benefits and exclusive access
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            {tiers.map((tier, index) => (
-              <motion.div
-                key={tier.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="relative overflow-hidden group"
-              >
-                {/* Card Design */}
-                <div className={`bg-gradient-to-br ${tier.color} p-8 h-64 relative shadow-2xl transform hover:scale-105 transition-transform duration-300`}>
+          {/* Membership Card */}
+          <div className="max-w-5xl mx-auto mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"
+            >
+              {/* Membership Card Visual */}
+              <div className="relative overflow-hidden group">
+                <div className="bg-gradient-to-br from-slate-400 to-slate-700 p-12 h-80 relative shadow-2xl transform hover:scale-105 transition-transform duration-300">
                   <div className="absolute inset-0 bg-black/20" />
                   <div className="relative h-full flex flex-col justify-between">
                     <div>
-                      <h3 className="text-3xl text-white mb-2">{tier.name}</h3>
-                      <div className="h-1 w-16 bg-white/50" />
+                      <h3 className="text-4xl text-white mb-4">Platinum</h3>
+                      <div className="h-1 w-24 bg-[#D4AF37]" />
                     </div>
                     <div>
-                      <p className="text-white/80 text-sm mb-2">Annual Membership</p>
-                      <p className="text-2xl text-white">{tier.price}</p>
+                      <p className="text-white/80 mb-2">Annual Membership</p>
+                      <p className="text-3xl text-white">$10,000 / Year</p>
                     </div>
                   </div>
                 </div>
+              </div>
 
-                {/* Benefits List */}
-                <div className="bg-[#F7F7F7] p-6 border-2 border-gray-200">
-                  <ul className="space-y-3">
-                    {tier.benefits.map((benefit, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-5 h-5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
-                        <span className="text-gray-700 text-sm">{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.div>
-            ))}
+              {/* Membership Description */}
+              <div>
+                <h3 className="text-3xl text-[#0C0C0C] mb-6">PexJet Platinum</h3>
+                <p className="text-gray-700 text-lg leading-relaxed mb-6">
+                  Elevate your travel experience to unprecedented heights. PexJet Platinum Membership offers you exclusive access to our fleet, priority booking, and personalized concierge service that anticipates your every need.
+                </p>
+                <p className="text-gray-700 text-lg leading-relaxed mb-8">
+                  Join a community of distinguished travelers who demand excellence and receive nothing less than perfection in every journey.
+                </p>
+                <ul className="space-y-3 mb-8">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">20% discount on all flights</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Guaranteed aircraft availability</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Complimentary empty leg access</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Unlimited flight changes</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Exclusive member events</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">24/7 dedicated concierge team</span>
+                  </li>
+                </ul>
+              </div>
+            </motion.div>
           </div>
+
+          {/* Lifestyle Photo Collage */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12"
+          >
+            <div className="h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1661954864180-e61dea14208a?w=600&q=80"
+                alt="Luxury Interior"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1551918120-9739cb430c6d?w=600&q=80"
+                alt="Premium Travel"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1655401435637-8ab783ecc58a?w=600&q=80"
+                alt="Elite Lifestyle"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1566486978802-c487708a3eac?w=600&q=80"
+                alt="Private Aviation"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+          </motion.div>
+
+          {/* PexJet Members Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-12"
+          >
+            <h3 className="text-3xl text-[#0C0C0C] mb-8 text-center">Meet Our Distinguished Members</h3>
+            <div className="flex flex-wrap justify-center gap-0">
+              {[
+                'https://images.unsplash.com/photo-1425421669292-0c3da3b8f529?w=400&q=80',
+                'https://images.unsplash.com/photo-1640876305588-dbdab5869200?w=400&q=80',
+                'https://images.unsplash.com/photo-1606002830191-c1b4f20e6cda?w=400&q=80',
+                'https://images.unsplash.com/photo-1708195886023-3ecb00ac7a49?w=400&q=80',
+                'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80',
+                'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80',
+                'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80',
+                'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80',
+                'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80',
+                'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80',
+              ].map((photo, index) => (
+                <div key={index} className="w-1/5 sm:w-1/5 md:w-1/5 aspect-square overflow-hidden">
+                  <img
+                    src={photo}
+                    alt={`Member ${index + 1}`}
+                    className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                  />
+                </div>
+              ))}
+            </div>
+          </motion.div>
 
           <div className="text-center">
             <a
               href="#contact-form"
-              className="inline-block px-10 py-4 bg-[#D4AF37] text-[#0C0C0C] hover:bg-[#D4AF37]/90 transition-all"
+              className="inline-block px-10 py-4 bg-[#D4AF37] text-[#0C0C0C] hover:bg-[#D4AF37]/90 transition-all mr-4 mb-4"
             >
               Join Membership
+            </a>
+            <a
+              href="/contact"
+              className="inline-block px-10 py-4 border-2 border-[#D4AF37] text-[#0C0C0C] hover:bg-[#D4AF37] hover:text-white transition-all mb-4"
+            >
+              Speak with Concierge
             </a>
           </div>
         </div>
@@ -268,7 +319,7 @@ export default function Membership() {
             </h2>
             <div className="w-24 h-1 bg-[#D4AF37] mx-auto mb-6" />
             <p className="text-gray-600 text-lg max-w-3xl mx-auto">
-              Discover the comprehensive benefits that come with being a PexJet member.
+              Discover the comprehensive benefits that come with being a PexJet Platinum member.
             </p>
           </motion.div>
 
@@ -344,7 +395,7 @@ export default function Membership() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <div className="mb-6">
                 <input
                   type="tel"
                   name="phone"
@@ -354,19 +405,6 @@ export default function Membership() {
                   required
                   className="w-full bg-white border-2 border-gray-300 text-[#0C0C0C] px-4 py-3 focus:border-[#D4AF37] focus:outline-none transition-colors"
                 />
-                
-                <select
-                  name="tier"
-                  value={formData.tier}
-                  onChange={handleChange}
-                  required
-                  className="w-full bg-white border-2 border-gray-300 text-[#0C0C0C] px-4 py-3 focus:border-[#D4AF37] focus:outline-none transition-colors"
-                >
-                  <option value="">Select Membership Tier</option>
-                  <option value="silver">Silver</option>
-                  <option value="gold">Gold</option>
-                  <option value="platinum">Platinum</option>
-                </select>
               </div>
 
               <textarea
